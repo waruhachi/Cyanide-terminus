@@ -316,8 +316,9 @@ static inline KRWDuoRemoteCallTarget KRWDuoRemoteCallCurrentTarget(void)
                    KRWDuoSystemValueEquals("kern.osversion", "24A446")) {
             target = KRWDuoRemoteCallTarget24A446H18;
         } else if (KRWDuoSystemValueEquals("hw.machine", "iPhone18,2") &&
-                   KRWDuoSystemValueEquals("kern.osversion", "24A437")) {
-            // 24A437 (27.0) shares the 24A446 kernelcache layout.
+                   (KRWDuoSystemValueEquals("kern.osversion", "24A435") ||
+                    KRWDuoSystemValueEquals("kern.osversion", "24A437"))) {
+            // 27.0 (24A435, 24A437) shares the 24A446 kernelcache layout.
             target = KRWDuoRemoteCallTarget24A446H18;
         } else if (KRWDuoSystemValueEquals("hw.machine", "iPhone16,2") &&
                    KRWDuoSystemValueEquals("kern.osversion", "24A446")) {
