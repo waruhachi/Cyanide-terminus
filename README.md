@@ -7,6 +7,7 @@
 | ✅ Supported | iOS/iPadOS **17.0 – 18.7.1** (DarkSword) |
 | ✅ Supported | iOS/iPadOS **26.0 – 26.0.1** (DarkSword) |
 | 🧪 Terminus (beta) | iPhone 17 Pro Max (`iPhone18,2`) on iOS **27.0.1** (`24A446`) — tweaks confirmed applying on-device; see [Beta 1](https://github.com/kolbicz/Cyanide-terminus/releases/tag/beta-1) |
+| 🧪 Terminus (untested) | iPhone 17 Pro Max (`iPhone18,2`) on iOS **27.0** (`24A437`). Uses the 27.0.1 profile, since both builds ship the same kernel; not yet run on-device |
 | 🧪 Terminus (in progress) | iPhone 11 / 11 Pro / SE (2nd generation) on iOS **27.2.1** (`24B156`) — kernel read/write works, but the in-memory SpringBoard tweak layer does not run yet |
 | ❌ Not supported | iOS 16.x and earlier, **18.7.2 – 25.x**, **26.1 and later** on the DarkSword path; any iOS 27 device/build without an exact Terminus profile |
 
