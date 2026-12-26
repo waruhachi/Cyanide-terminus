@@ -5,13 +5,61 @@ on:
     branches: ["**"]
   pull_request:
   workflow_dispatch:
+    inputs:
+      runner:
+        description: "Where to build"
+        type: choice
+        options:
+          - linux
+          - macos
+        default: linux
 
 concurrency:
   group: build-ipa-${{ github.ref }}
   cancel-in-progress: true
 
+permissions:
+  contents: read
+
 jobs:
-  build:
+  build-linux:
+    if: github.event_name != 'workflow_dispatch' || inputs.runner == 'linux'
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 90
+
+    steps:
+      - name: Check out
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      # Experimental: runs Xcode in a headless macOS userland on ARM64 Linux.
+      # Pinned to a reviewed commit; bump deliberately.
+      - name: Build with xcodebuild on Linux
+        uses: owngoal-dev/xcodebuild-linux-action-arm64@77bd7c74a290c1eebfb6f4f64ed63a7158b561f1
+        with:
+          timeout: "4500"
+          command: |
+            git config --global --add safe.directory /work/workspace
+            CONFIG=Release ARCHS=arm64e ./build.sh
+
+      - name: Find IPA
+        id: ipa
+        run: |
+          IPA="$(ls build/Cyanide-*.ipa | head -1)"
+          echo "path=$IPA" >> "$GITHUB_OUTPUT"
+          echo "name=$(basename "$IPA" .ipa)-${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
+
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.ipa.outputs.name }}
+          path: ${{ steps.ipa.outputs.path }}
+          if-no-files-found: error
+          retention-days: 14
+
+  build-macos:
+    if: github.event_name == 'workflow_dispatch' && inputs.runner == 'macos'
     runs-on: macos-latest
     timeout-minutes: 60
 
