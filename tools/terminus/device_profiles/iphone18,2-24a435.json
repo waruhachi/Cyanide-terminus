@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "status": "candidate",
+  "machine": "iPhone18,2",
+  "build": "24A435",
+  "os_version": "27.0 (RC, also preinstalled on new devices)",
+  "kernel_version": "Darwin Kernel Version 27.0.0: Thu Aug 13 21:41:35 PDT 2026; root:xnu-13432.2.10~2/RELEASE_ARM64_T8150",
+  "kernel_sha256": "5398a519a66baf6be818d5df53c156a989751dfe22a174b54d9ad217e8cca97b",
+  "ane_interface": "com.apple.driver.AppleH16ANEInterface",
+  "ane_interface_version": "10.19.6",
+  "addresses": {
+    "static_kernel_base": "0xfffffe000700c000",
+    "image_size": "0x49b8000",
+    "trace_ring_base": "0xfffffe000b980ee0",
+    "trace_ring_counter": "0xfffffe000b998ee0",
+    "scratch_base": "0xfffffe000b9c1000",
+    "scratch_size": "0x3000",
+    "text_exec_base": "0xfffffe000ab44000",
+    "text_exec_probe_size": "0x100000",
+    "host_vm_info64_control_base": "0xfffffe000b714128",
+    "host_vm_info64_data_base": "0xfffffe000b815030",
+    "host_vm_info64_size": "0x1a0",
+    "bulk_read_control_base": "0xfffffe000b714218",
+    "bulk_read_data_base": "0xfffffe000b8152cc",
+    "bulk_read_ack_control_base": "0xfffffe000b714150",
+    "bulk_read_ack_data_base": "0xfffffe000b8151d0"
+  },
+  "evidence": {
+    "derived_from": "iphone18,2-24a446.json",
+    "kernel_uuid": "a5a62616-fa9c-337e-9c97-41bb2d427c63 (com.apple.kernel LC_UUID, identical in 24A435, 24A437 and 24A446)",
+    "kernelcache_diff": "Same size (78135296 bytes) and kernel version as 24A446. 9845 bytes differ: 4677 in __PRELINK_INFO, 16 in the top-level LC_UUID, the rest in fileset/kext LC_UUIDs and __TEXT,__cstring of audio and HID kexts (AppleHIDTransport*, AppleSPURose, IOPAudio*, AOPAudio2 and similar, plus AppleDiskImages2 and ApplePearlSEPDriver). Zero bytes differ in __DATA_CONST, __DATA_SPTM, __TEXT_EXEC, __TEXT_BOOT_EXEC, __DATA or __LINKEDIT, and none in com.apple.kernel or com.apple.driver.AppleH16ANEInterface.",
+    "addresses": "Every address, the ANE geometry, the HWX subtype and the machine_thread layout are carried over unchanged from the 24A446 record.",
+    "firmware_source": "Not listed by ipsw.me and no longer served by Apple OTA; IPSW link from AppleDB (iOS;24A435), which libgrabkernel2 also uses at runtime."
+  },
+  "not_validated": [
+    "No on-device krw_init/proof run on 24A435 yet.",
+    "Userland (SpringBoard, ANE compiler/runtime frameworks) was not diffed against 24A446; the H18 carriers load precompiled, and tweaks resolve SpringBoard classes by name at runtime."
+  ]
+}
