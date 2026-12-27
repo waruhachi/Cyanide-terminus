@@ -10130,7 +10130,7 @@ static void settings_run_actions_internal(BOOL pendingOnly, NSSet<NSString *> *r
                             break;
                         }
                         uint64_t prev = kread_ptr(tail + off_proc_p_list_le_prev);
-                        if (prev < 0xfffffe0000000000ULL || prev == tail) break;
+                        if (kaddr_ignore_mte_tag(prev) < 0xfffffe0000000000ULL || prev == tail) break;
                         tail = prev;
                     }
                     log_user("[TERMINUS] LOOKUP pidhash=%#llx tail=%#llx match=%d\n",
