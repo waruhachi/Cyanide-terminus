@@ -706,9 +706,10 @@ static uint64_t RCDecodeSMRPointer(uint64_t raw) {
     if ((value & sign) == 0) {
         if (!value) return 0;
         value = (value & ~0x3fffULL & ~sign) | sign;
-    } else {
-        value &= ~0x1fULL;
+        return RCCanonicalize(value);
     }
+
+    value &= ~0x1fULL;
     uint64_t canonical = RCCanonicalize(value);
     return RCRestoreMTETag(canonical, raw);
 }
