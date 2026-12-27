@@ -654,6 +654,25 @@ static uint64_t RCCanonicalize(uint64_t value) {
     return value;
 }
 
+/* The A19 (iPhone18,x) kernel tag-checks heap accesses, so a proc, task or
+ * thread pointer used without its MTE tag in bits 59:56 panics with a tag
+ * check fault. Put the tag from the raw value back on heap pointers. The
+ * kernel image is not tagged, and signed code pointers carry PAC bits in that
+ * nibble, so image addresses stay canonical. */
+static uint64_t RCRestoreMTETag(uint64_t canonical, uint64_t raw) {
+    static uint64_t kernelBase;
+
+    if (KRWDuoRemoteCallCurrentTarget() != KRWDuoRemoteCallTarget24A446H18)
+        return canonical;
+
+    if (!kernelBase) kernelBase = krw_info().kernelBase;
+    if (kernelBase && canonical >= kernelBase - 0x8000ULL &&
+        canonical < kernelBase + 0x8000000ULL)
+        return canonical;
+
+    return (canonical & ~kDuoTagMask) | (raw & kDuoTagMask);
+}
+
 static BOOL RCIsKernelPointer(uint64_t value) {
     uint64_t normalized = value | kDuoTagMask;
     return value != 0 &&
@@ -669,7 +688,7 @@ static uint64_t RCPointerForAccess(uint64_t raw) {
      * read then faulted at that signed address. */
     uint64_t canonical = RCCanonicalize(raw);
     if (!RCIsKernelPointer(canonical)) return 0;
-    return canonical;
+    return RCRestoreMTETag(canonical, raw);
 }
 
 BOOL RCDuoWorkerIsKernelPointer(uint64_t value) {
@@ -691,7 +710,7 @@ static uint64_t RCDecodeSMRPointer(uint64_t raw) {
         value &= ~0x1fULL;
     }
     uint64_t canonical = RCCanonicalize(value);
-    return canonical;
+    return RCRestoreMTETag(canonical, raw);
 }
 
 static BOOL RCReadPointer(uint64_t address, uint64_t *value,
